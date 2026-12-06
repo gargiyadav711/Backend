@@ -11,6 +11,18 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Check form.js syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"form.js"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
 		}
 	]
 }

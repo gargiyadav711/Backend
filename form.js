@@ -20,6 +20,7 @@ http.createServer((req,res)=>{
 const http = require('http');
 const fs = require('fs');
 const queryString = require('querystring');
+const { fileURLToPath } = require('url');
 
 http.createServer((req, res) => {
     fs.readFile('form.html', (err, data) => {
@@ -41,6 +42,18 @@ http.createServer((req, res) => {
             
                 let dataString = "My name is " + readableData.username + " and my email is " + readableData.email;
                 console.log(dataString);
+                //fs.writeFileSync("text/"+readableData.username+".txt",dataString);
+                //console.log("file created");
+                fs.writeFile("text/"+readableData.username+".txt",dataString,'utf-8',(err)=>{
+                    if(err){
+                        res.end('<h1>500 Internal Server Error</h1>');
+                        return false;
+                    }
+                    else
+                    {
+                        console.log("file created");
+                    }
+                });
             });
             res.write(`<h1>Form Submitted</h1>`);
         }

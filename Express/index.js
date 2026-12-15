@@ -141,6 +141,7 @@ app.get('/', (req, res) => {
 app.listen(2000);*/
 
 //Error handling middleware
+/*
 import express from 'express';
 const app = express();
 app.get('/', (req, res) => {
@@ -159,5 +160,35 @@ function errorHandling(error,req,res,next){
     res.status(error.status || 500).sendFile("Try after some time")
 }
 app.use(errorHandling)
+
+app.listen(2000);*/
+
+//<=====Template Engine=====>
+
+import { log } from 'console';
+import express from 'express';
+import path from 'path';
+const app = express();
+
+app.use(express.urlencoded({extended:false}))
+app.set('view engine', 'ejs');
+app.set('views', path.resolve('view'));
+
+//app.get('/', (req, res) => {
+//    res.render('home.ejs',{name:"Gargi" ,branch:'cse'});
+//});
+
+app.get('/add-user',(req,res)=>{
+    res.render('addUser.ejs');
+});
+app.post('/submit-user',(req,res)=>{
+    console.log(req.body);
+    res.render('SubmitUser.ejs',req.body);
+});
+
+app.get("/users",(req,res)=>{
+    const users=['gargi','ananya','navya'];
+    res.render('users.ejs',{users:users});
+});
 
 app.listen(2000);

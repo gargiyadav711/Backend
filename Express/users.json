@@ -1,0 +1,27 @@
+[
+    {
+        "id": 1,
+        "name": "Thor",
+        "marvel": "chris Hemsworth"
+    },
+    {
+        "id": 2,
+        "name": "Iron Man",
+        "marvel": "Robert Downey Jr."
+    },
+    {
+        "id": 3,
+        "name": "Captain America",
+        "marvel": "Chris Evans"
+    },
+    {
+        "id": 4,
+        "name": "Black Widow",
+        "marvel": "Scarlett Johansson"
+    },
+    {
+        "id": 5,
+        "name": "Hulk",
+        "marvel": "Mark Ruffalo"
+    }
+]

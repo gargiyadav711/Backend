@@ -165,7 +165,7 @@ app.listen(2000);*/
 
 //<=====Template Engine=====>
 
-import { log } from 'console';
+/*
 import express from 'express';
 import path from 'path';
 const app = express();
@@ -191,4 +191,70 @@ app.get("/users",(req,res)=>{
     res.render('users.ejs',{users:users});
 });
 
+app.listen(2000);
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Use List</h1>
+    <ul>
+        <% for(let i=0;i<users.length;i++) { %>
+        <li><%= users[i] %></li>
+        <% } %>
+    </ul>
+</body>
+</html>-->
+*/
+
+//MVC Architecture
+/*import express from 'express';
+import path from 'path';
+import {handleUsers} from './controller/usercontroller.js';
+const app = express();
+
+app.set('view engine', 'ejs');
+app.set('views', path.resolve('view'));
+
+app.get('/users',handleUsers);
+app.listen(2000);*/
+
+//Dynamic routes
+/*import express from 'express';
+const app = express();
+
+app.get('/', (req, res) => {
+    const user=['hannah','garret','logan','dean'];
+    let data=`<ul>`;
+    for(let i=0;i<user.length;i++)
+    {
+        data+=`<li><a href="/user/${user[i]}">${user[i]}</a></li>`
+    }   
+    data+='</ul>'
+    res.send(data);
+})
+
+app.get('/user/:name', (req, res) => {
+    const userName = req.params.name;
+    res.send(`${userName}`);
+});
+
+app.listen(2000);*/
+
+
+import express from 'express';
+import userData from './users.json' with {type:"json"}
+import path from 'path';
+const app = express();
+
+app.get('/', (req, res) => {
+    res.send(userData);
+});
+app.get('/user/:id', (req, res) => {
+    const id=req.params.id;
+    let filteredData = userData.filter((user)=>user.id==id)
+    res.send(filteredData);
+});
 app.listen(2000);

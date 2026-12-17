@@ -1,7 +1,7 @@
 import express from 'express'
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MongoClient } from 'mongodb';
+import { MongoClient, ObjectId } from 'mongodb';
 
 const app = express();
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -12,7 +12,7 @@ const dbName="test"
 const url ="mongodb://localhost:27017"
 const client =new MongoClient(url)
 app.use(express.urlencoded({extended:true}))
-
+app.use(express.json());
 client.connect().then((connection)=>{
     const db =connection.db(dbName);
     app.get("/api",async (req, res) => {
@@ -38,15 +38,26 @@ client.connect().then((connection)=>{
        // const students =await collection.find().toArray();
        res.send("SAVED")
     })
+    app.post('/add-student-api',async (req, res) => {
+         const collection = db.collection('test1')
+         const result =await collection.insertOne(req.body);
+         res.send({"message":result})
+    });
+    app.delete('/delete/:id',async (req, res) => {
+        const collection = db.collection('test1')
+        const result =await collection.deleteOne({_id: new ObjectId(req.params.id)});
+        if(result){
+            res.send({
+                message :"student data deleted",
+                success:true
+            })
+        }
+        else{
+            res.send({
+                message :"student data not deleted",
+                success:false
+            })
+        }
+    });
 })
-/*app.get('/',async (req, res) => {
-
-    await client.connect()
-    const db=client.db(dbName);
-    const collection=db.collection('test1')
-    const result = await collection.find().toArray()
-    console.log(result);
-    res.render("students", { students: result })
-
-});*/
 app.listen(2000)

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Email</title>
+</head>
+<body>
+    <h1>Send Email</h1>
+
+    <form action="/submit" method="post">
+        <label for="subject">Subject:</label>
+        <input type="text" id="subject" name="subject" required>
+        <br><br>
+        <label for="email">Email:</label>
+        <textarea type="text" id="email" name="email" required></textarea>
+        <br><br>
+        <button type="submit">Send Mail</button>
+    </form>
+</body>
+</html>
